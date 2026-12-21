@@ -1,0 +1,2264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Для моей любимой Руфины ❤️</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-dark: #0e0914;
+    --bg-card: rgba(28, 19, 40, 0.85);
+    --accent: #ff5e8e;
+    --accent-soft: #ff9ebb;
+    --gold: #ffd166;
+    --text-main: #f8f2fa;
+    --text-muted: #b8a6c9;
+    --border-glass: rgba(255, 142, 187, 0.22);
+    --sensual-bg: #14050a;
+    --sensual-accent: #e11d48;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: radial-gradient(circle at top, #1f1230 0%, #0d0814 65%, #07040b 100%);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: background 0.8s ease;
+  }
+
+  body.splash-mode {
+    background: #000000 !important;
+  }
+
+  body.sensual-theme {
+    background: radial-gradient(circle at top, #2c0713 0%, #120308 70%, #080103 100%);
+  }
+
+  /* Pure black splash screen */
+  .splash-screen {
+    position: fixed;
+    inset: 0;
+    background: #000000;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    transition: opacity 0.7s ease, visibility 0.7s ease;
+  }
+
+  .splash-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .headphones-pulse {
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    background: rgba(255, 94, 142, 0.08);
+    border: 1px solid rgba(255, 94, 142, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 26px;
+    box-shadow: 0 0 40px rgba(255, 94, 142, 0.25);
+    animation: hpPulse 2.4s infinite ease-in-out;
+  }
+
+  @keyframes hpPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 30px rgba(255, 94, 142, 0.2); }
+    50% { transform: scale(1.07); box-shadow: 0 0 55px rgba(255, 94, 142, 0.45); }
+  }
+
+  .splash-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+
+  .splash-sub {
+    font-size: 13px;
+    color: #9e95a8;
+    max-width: 290px;
+    line-height: 1.55;
+    margin-bottom: 34px;
+  }
+
+  .splash-btn {
+    background: linear-gradient(135deg, #ff5e8e, #d93870);
+    color: #fff;
+    border: none;
+    padding: 15px 32px;
+    border-radius: 16px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(255, 94, 142, 0.4);
+    transition: transform 0.2s;
+  }
+
+  .splash-btn:active {
+    transform: scale(0.95);
+  }
+
+  /* Snow / Ambient Particles */
+  #particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Top Music Bar */
+  .music-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(15, 10, 24, 0.9);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border-glass);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .track-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+  }
+
+  .disc-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #8b5cf6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+    box-shadow: 0 0 12px rgba(255, 94, 142, 0.45);
+  }
+
+  .disc-icon.playing {
+    animation: spin 6s linear infinite;
+  }
+
+  @keyframes spin {
+    100% { transform: rotate(360deg); }
+  }
+
+  .track-text {
+    overflow: hidden;
+  }
+
+  .track-title {
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .track-artist {
+    font-size: 10px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .music-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .icon-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #fff;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .icon-btn:active {
+    transform: scale(0.92);
+    background: var(--accent);
+  }
+
+  /* Playlist Drawer */
+  .playlist-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 4, 12, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .playlist-modal.open {
+    display: flex;
+  }
+
+  .playlist-sheet {
+    background: #181024;
+    border-top: 1px solid var(--border-glass);
+    border-radius: 24px 24px 0 0;
+    width: 100%;
+    max-width: 480px;
+    max-height: 76vh;
+    padding: 18px;
+    overflow-y: auto;
+    animation: slideUp 0.28s ease;
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+
+  .playlist-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: 12px;
+    margin-bottom: 6px;
+    background: rgba(255, 255, 255, 0.04);
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+
+  .playlist-item.active {
+    background: rgba(255, 94, 142, 0.16);
+    border-color: var(--accent);
+  }
+
+  /* Progress Header */
+  .progress-wrap {
+    padding: 8px 16px 2px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    z-index: 10;
+  }
+
+  .progress-bar-bg {
+    flex: 1;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), #a855f7);
+    width: 2%;
+    transition: width 0.35s ease;
+  }
+
+  .page-counter {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent-soft);
+    min-width: 54px;
+    text-align: right;
+  }
+
+  /* Main Container */
+  .main-stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 16px 86px;
+    position: relative;
+    z-index: 5;
+  }
+
+  .page-card {
+    width: 100%;
+    max-width: 440px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    border-radius: 24px;
+    padding: 20px 18px;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(12px);
+    position: relative;
+    animation: fadeInScale 0.35s ease;
+  }
+
+  .page-card.sensual-card {
+    background: rgba(34, 8, 17, 0.9);
+    border-color: rgba(244, 63, 94, 0.35);
+    box-shadow: 0 18px 50px rgba(159, 18, 57, 0.35);
+  }
+
+  @keyframes fadeInScale {
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Help (?) Button */
+  .help-btn {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(255, 209, 102, 0.16);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 15;
+  }
+
+  /* Kitten Stage - Large on Apology pages, 3x smaller elsewhere */
+  .kitten-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 4px auto 10px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .kitten-box:active {
+    transform: scale(0.93);
+  }
+
+  .kitten-box.size-large svg {
+    width: 145px;
+    height: 145px;
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.45));
+    animation: floatCat 3.2s ease-in-out infinite;
+  }
+
+  .kitten-box.size-small svg {
+    width: 48px;
+    height: 48px;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
+    animation: floatCatSmall 3s ease-in-out infinite;
+  }
+
+  @keyframes floatCat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+  }
+
+  @keyframes floatCatSmall {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-3px); }
+  }
+
+  .kitten-caption {
+    font-size: 10px;
+    color: var(--accent-soft);
+    background: rgba(255, 94, 142, 0.12);
+    padding: 3px 10px;
+    border-radius: 99px;
+    margin-top: 3px;
+  }
+
+  /* Typography */
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent-soft);
+    background: rgba(255, 94, 142, 0.15);
+    padding: 4px 10px;
+    border-radius: 99px;
+    margin-bottom: 8px;
+  }
+
+  .badge.sensual-badge {
+    color: #fda4af;
+    background: rgba(225, 29, 72, 0.22);
+    border: 1px solid rgba(244, 63, 94, 0.35);
+  }
+
+  h1, h2 {
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #fff 20%, var(--accent-soft) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .sensual-card h2 {
+    background: linear-gradient(135deg, #ffe4e6 20%, #fb7185 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .story-text {
+    font-size: 14px;
+    line-height: 1.62;
+    color: #efe6f5;
+  }
+
+  .handwriting {
+    font-family: 'Caveat', cursive;
+    font-size: 23px;
+    color: var(--gold);
+    line-height: 1.25;
+  }
+
+  .poem-box {
+    background: rgba(255, 255, 255, 0.04);
+    border-left: 3px solid var(--accent);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    line-height: 1.35;
+    color: #fce7f3;
+    margin: 10px 0;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 14px;
+    border: none;
+    background: linear-gradient(135deg, var(--accent), #c026d3);
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(255, 94, 142, 0.35);
+    margin-top: 12px;
+    transition: transform 0.15s;
+  }
+
+  .btn-primary:active {
+    transform: scale(0.97);
+  }
+
+  .btn-secondary {
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border-glass);
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  /* Bottom Navigation */
+  .nav-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(13, 8, 22, 0.94);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border-glass);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    z-index: 40;
+  }
+
+  .nav-btn {
+    flex: 1;
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px solid var(--border-glass);
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .nav-btn.next {
+    background: linear-gradient(135deg, var(--accent), #9333ea);
+    border: none;
+  }
+
+  .nav-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  /* Interactive Room */
+  .room-scene {
+    position: relative;
+    height: 235px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #1b1438 0%, #2d1b4e 65%, #191026 100%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    overflow: hidden;
+    margin: 10px 0;
+  }
+
+  .room-scene.day-mode {
+    background: linear-gradient(180deg, #4f46e5 0%, #93c5fd 65%, #312e81 100%);
+  }
+
+  .room-hotspot {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    animation: pulseSpot 2.2s infinite;
+  }
+
+  @keyframes pulseSpot {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 94, 142, 0.5); }
+    50% { box-shadow: 0 0 0 7px rgba(255, 94, 142, 0); }
+  }
+
+  /* Runner Game */
+  .game-canvas {
+    width: 100%;
+    height: 185px;
+    background: linear-gradient(180deg, #120b24, #261442);
+    border-radius: 16px;
+    border: 1px solid var(--border-glass);
+    display: block;
+    margin: 10px 0;
+  }
+
+  /* Scratch Card */
+  .scratch-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 10px 0;
+  }
+
+  .scratch-box {
+    position: relative;
+    height: 105px;
+    border-radius: 14px;
+    background: rgba(255, 94, 142, 0.14);
+    border: 1px solid var(--accent-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    overflow: hidden;
+  }
+
+  .scratch-box canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 14px;
+    touch-action: none;
+  }
+
+  /* 100 Reasons Cards */
+  .reasons-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 8px 0;
+  }
+
+  .reason-pill {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 13px;
+    padding: 9px 12px;
+    font-size: 12.5px;
+    line-height: 1.4;
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .reason-pill.loved {
+    background: rgba(255, 94, 142, 0.18);
+    border-color: var(--accent);
+  }
+
+  .reason-num {
+    font-weight: 800;
+    color: var(--accent-soft);
+    font-size: 11px;
+    min-width: 24px;
+  }
+
+  /* Coupons */
+  .coupon-card {
+    background: linear-gradient(135deg, rgba(255, 94, 142, 0.18), rgba(168, 85, 247, 0.18));
+    border: 1.5px dashed var(--accent-soft);
+    border-radius: 16px;
+    padding: 12px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .coupon-card.sensual-coupon {
+    background: linear-gradient(135deg, rgba(225, 29, 72, 0.24), rgba(136, 19, 55, 0.24));
+    border-color: #fb7185;
+  }
+
+  /* Sensual Touch Cards */
+  .touch-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(251, 113, 133, 0.28);
+    border-radius: 16px;
+    padding: 13px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .touch-card.revealed {
+    background: rgba(225, 29, 72, 0.18);
+    border-color: #fb7185;
+    box-shadow: 0 0 20px rgba(225, 29, 72, 0.25);
+  }
+
+  /* Toast & Help Popup */
+  .toast {
+    position: fixed;
+    top: 66px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #241538;
+    border: 1px solid var(--gold);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 600;
+    z-index: 200;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+    max-width: 90%;
+    text-align: center;
+    display: none;
+  }
+
+  .help-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 3, 10, 0.8);
+    z-index: 150;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .help-modal.open {
+    display: flex;
+  }
+
+  .help-box {
+    background: #1c122b;
+    border: 1px solid var(--gold);
+    border-radius: 20px;
+    padding: 20px;
+    max-width: 360px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .floating-heart {
+    position: fixed;
+    pointer-events: none;
+    font-size: 20px;
+    animation: flyHeart 1.8s ease-out forwards;
+    z-index: 300;
+  }
+
+  @keyframes flyHeart {
+    0% { opacity: 1; transform: translateY(0) scale(0.8); }
+    100% { opacity: 0; transform: translateY(-130px) scale(1.4); }
+  }
+</style>
+</head>
+<body class="splash-mode">
+
+<!-- PAGE 0: PURE BLACK HEADPHONES SPLASH -->
+<div class="splash-screen" id="splashScreen" onclick="if(event.target===this) enterExperience()">
+  <div class="headphones-pulse">
+    <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+      <path d="M12 36V32C12 20.9543 20.9543 12 32 12C43.0457 12 52 20.9543 52 32V36" stroke="#ff5e8e" stroke-width="4.5" stroke-linecap="round"/>
+      <rect x="8" y="33" width="10" height="18" rx="5" fill="#ff9ebb"/>
+      <rect x="46" y="33" width="10" height="18" rx="5" fill="#ff9ebb"/>
+      <path d="M27 33C27 30.8 29.2 29.5 32 31.8C34.8 29.5 37 30.8 37 33C37 36.2 32 39.5 32 39.5C32 39.5 27 36.2 27 33Z" fill="#ff5e8e"/>
+    </svg>
+  </div>
+  <div class="splash-title">Надень наушники 🎧</div>
+  <div class="splash-sub">Для полного погружения включи звук на телефоне и устройся поудобнее. Всё, что дальше — сделано только для тебя.</div>
+  <button type="button" class="splash-btn" id="splashEnterBtn">Я в наушниках, начать ✨</button>
+</div>
+
+<canvas id="particles"></canvas>
+<div id="toast" class="toast"></div>
+
+<!-- Top Music Player -->
+<div class="music-bar" id="musicBar" style="display:none;">
+  <div class="track-info" onclick="togglePlaylist()">
+    <div class="disc-icon" id="discIcon">🎵</div>
+    <div class="track-text">
+      <div class="track-title" id="trackTitle">Ветром, снегом, зноем</div>
+      <div class="track-artist" id="trackArtist">Хаски • Нажми, чтобы выбрать трек</div>
+    </div>
+  </div>
+  <div class="music-controls">
+    <button class="icon-btn" onclick="prevTrack()" title="Предыдущий">⏮</button>
+    <button class="icon-btn" id="playPauseBtn" onclick="togglePlay()" title="Пауза/Пуск">▶️</button>
+    <button class="icon-btn" onclick="nextTrack()" title="Следующий">⏭</button>
+    <button class="icon-btn" onclick="togglePlaylist()" title="Плейлист">🎶</button>
+  </div>
+</div>
+
+<!-- Progress Bar -->
+<div class="progress-wrap" id="progressWrap" style="display:none;">
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" id="progressFill"></div>
+  </div>
+  <div class="page-counter" id="pageCounter">1 / 44</div>
+</div>
+
+<!-- Main Dynamic Page Container -->
+<main class="main-stage" id="mainStage" style="display:none;"></main>
+
+<!-- Bottom Navigation -->
+<div class="nav-bar" id="navBar" style="display:none;">
+  <button class="nav-btn" id="prevBtn" onclick="changePage(-1)">← Назад</button>
+  <button class="nav-btn next" id="nextBtn" onclick="changePage(1)">Дальше →</button>
+</div>
+
+<!-- Playlist Drawer Modal -->
+<div class="playlist-modal" id="playlistModal" onclick="if(event.target===this) togglePlaylist()">
+  <div class="playlist-sheet">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <div>
+        <div style="font-weight:800; font-size:16px;">🎧 Плейлист для Руфины</div>
+        <div style="font-size:11px; color:var(--text-muted);">Выбирай трек, под который тебе кайфово</div>
+      </div>
+      <button class="icon-btn" onclick="togglePlaylist()">✕</button>
+    </div>
+    <div id="playlistItems"></div>
+  </div>
+</div>
+
+<!-- Help Modal -->
+<div class="help-modal" id="helpModal" onclick="if(event.target===this) closeHelp()">
+  <div class="help-box">
+    <div style="font-size:28px; margin-bottom:8px;">💡</div>
+    <h3 style="margin-bottom:8px; color:var(--gold);">Что тут нужно делать?</h3>
+    <p id="helpText" style="font-size:13px; line-height:1.55; color:#eee; margin-bottom:16px;"></p>
+    <button class="btn-primary" onclick="closeHelp()">Поняла, погнали! ❤️</button>
+  </div>
+</div>
+
+<audio id="audioPlayer" preload="none"></audio>
+
+<script>
+// Telegram WebApp init
+if (window.Telegram && window.Telegram.WebApp) {
+  window.Telegram.WebApp.ready();
+  window.Telegram.WebApp.expand();
+}
+
+// ==========================================
+// 1. PLAYLIST & AUDIO ENGINE (WITH AMBIENT FALLBACK)
+// ==========================================
+const PLAYLIST = [
+  { title: "Ветром, снегом, зноем", artist: "Хаски", src: "husky.mp3", vibe: "Атмосферное начало" },
+  { title: "Гриша Сироткин", artist: "Сироткин, OG Buda", src: "sirotkin.mp3", vibe: "Тёплый вайб" },
+  { title: "Я + ты", artist: "MILKOVSKYI", src: "milkovskyi.mp3", vibe: "Про нас двоих" },
+  { title: "Нервы", artist: "Нервы", src: "nervy.mp3", vibe: "Искренность" },
+  { title: "Магнитные бури", artist: "Нервы", src: "magnitnye_buri.mp3", vibe: "Мурашки" },
+  { title: "Мои демоны", artist: "Нервы", src: "moi_demoni.mp3", vibe: "Глубоко в душу" },
+  { title: "не кричи", artist: "Pepel Nahudi", src: "ne_krichi.mp3", vibe: "Ночной режим" },
+  { title: "Make It", artist: "пороксердца", src: "make_it.mp3", vibe: "Качает" },
+  { title: "Никто не обещал", artist: "T-Fest", src: "nikto_ne_obeshal.mp3", vibe: "Наш трек" },
+  { title: "Любимый цвет", artist: "Noize MC", src: "lyubimiy_cvet.mp3", vibe: "Для настроения" },
+  { title: "Ты так красива", artist: "Quest Pistols Show", src: "ty_tak_krasiva.mp3", vibe: "О тебе ❤️" }
+];
+
+let currentTrackIdx = 0;
+let isPlaying = false;
+let ambientInterval = null;
+let audioCtx = null;
+
+const audioEl = document.getElementById('audioPlayer');
+const discIcon = document.getElementById('discIcon');
+const playPauseBtn = document.getElementById('playPauseBtn');
+
+let experienceEntered = false;
+function enterExperience() {
+  if (experienceEntered) return;
+  experienceEntered = true;
+  const splash = document.getElementById('splashScreen');
+  if (splash) {
+    splash.classList.add('hidden');
+    splash.style.display = 'none';
+  }
+  document.body.classList.remove('splash-mode');
+  document.getElementById('musicBar').style.display = 'flex';
+  document.getElementById('progressWrap').style.display = 'flex';
+  document.getElementById('mainStage').style.display = 'flex';
+  document.getElementById('navBar').style.display = 'flex';
+  try {
+    renderPage();
+  } catch (e) {}
+  try {
+    loadTrack(0, true);
+  } catch (e) {}
+  try {
+    spawnHearts(12);
+  } catch (e) {}
+}
+
+window.__enteredOnce = false;
+
+function forceEnterExperience(e) {
+  if (e) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
+  if (window.__enteredOnce) return;
+  window.__enteredOnce = true;
+
+  const splash = document.getElementById('splashScreen');
+  if (splash) {
+    splash.style.setProperty('display', 'none', 'important');
+    splash.style.setProperty('opacity', '0', 'important');
+    splash.style.setProperty('pointer-events', 'none', 'important');
+    splash.classList.add('hidden');
+  }
+
+  document.body.classList.remove('splash-mode');
+
+  ['musicBar', 'progressWrap', 'mainStage', 'navBar'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = 'flex';
+  });
+
+  try { if (typeof renderPage === 'function') renderPage(); } catch (_) {}
+  try { if (typeof loadTrack === 'function') loadTrack(0, true); } catch (_) {}
+  try { if (typeof spawnHearts === 'function') spawnHearts(12); } catch (_) {}
+}
+
+document.addEventListener('pointerup', (e) => {
+  if (e.target && e.target.closest('#splashEnterBtn, .splash-btn')) {
+    forceEnterExperience(e);
+  }
+}, { capture: true, passive: false });
+
+document.addEventListener('click', (e) => {
+  if (e.target && e.target.closest('#splashEnterBtn, .splash-btn')) {
+    forceEnterExperience(e);
+  }
+}, { capture: true, passive: false });
+
+function startAmbientSynth() {
+  if (ambientInterval) return;
+  try {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+    audioCtx = audioCtx || new AudioContextClass();
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 392.00, 329.63, 293.66];
+    let step = 0;
+    ambientInterval = setInterval(() => {
+      if (!isPlaying) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = notes[step % notes.length];
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 0.15);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.4);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 1.45);
+      step++;
+    }, 850);
+  } catch (e) {}
+}
+
+function stopAmbientSynth() {
+  if (ambientInterval) {
+    clearInterval(ambientInterval);
+    ambientInterval = null;
+  }
+}
+
+function loadTrack(idx, autoPlay = true) {
+  currentTrackIdx = (idx + PLAYLIST.length) % PLAYLIST.length;
+  const track = PLAYLIST[currentTrackIdx];
+  document.getElementById('trackTitle').textContent = track.title;
+  document.getElementById('trackArtist').textContent = `${track.artist} • ${track.vibe}`;
+  audioEl.src = track.src;
+  renderPlaylistUI();
+
+  if (autoPlay) {
+    isPlaying = true;
+    updatePlayUI();
+    audioEl.play().then(() => {
+      stopAmbientSynth();
+    }).catch(() => {
+      startAmbientSynth();
+    });
+  }
+}
+
+function togglePlay() {
+  if (isPlaying) {
+    isPlaying = false;
+    audioEl.pause();
+    stopAmbientSynth();
+  } else {
+    isPlaying = true;
+    audioEl.play().then(() => stopAmbientSynth()).catch(() => startAmbientSynth());
+  }
+  updatePlayUI();
+}
+
+function prevTrack() { loadTrack(currentTrackIdx - 1, true); }
+function nextTrack() { loadTrack(currentTrackIdx + 1, true); }
+
+function updatePlayUI() {
+  playPauseBtn.textContent = isPlaying ? '⏸' : '▶️';
+  discIcon.classList.toggle('playing', isPlaying);
+}
+
+audioEl.addEventListener('ended', () => nextTrack());
+
+function togglePlaylist() {
+  document.getElementById('playlistModal').classList.toggle('open');
+}
+
+function renderPlaylistUI() {
+  const box = document.getElementById('playlistItems');
+  box.innerHTML = PLAYLIST.map((t, i) => `
+    <div class="playlist-item ${i === currentTrackIdx ? 'active' : ''}" onclick="loadTrack(${i}, true); togglePlaylist();">
+      <div>
+        <div style="font-size:13px; font-weight:700;">${i === currentTrackIdx ? '🎵 ' : ''}${t.title}</div>
+        <div style="font-size:11px; color:var(--text-muted);">${t.artist} — ${t.vibe}</div>
+      </div>
+      <span style="font-size:12px; color:var(--accent-soft);">${i === currentTrackIdx ? 'Играет' : 'Вкл'}</span>
+    </div>
+  `).join('');
+}
+
+// ==========================================
+// 2. CUSTOM ANIMATED KITTEN SVG POSES
+// ==========================================
+function getKittenSVG(pose = 'headphones') {
+  const baseHead = `
+    <ellipse cx="100" cy="105" rx="54" ry="46" fill="#f3f0f8" stroke="#cfc6dc" stroke-width="2.5"/>
+    <path d="M54 78 L42 36 L82 63 Z" fill="#f3f0f8" stroke="#cfc6dc" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M56 72 L48 44 L76 63 Z" fill="#ffb3c6"/>
+    <path d="M146 78 L158 36 L118 63 Z" fill="#b4b8c8" stroke="#9aa0b4" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M144 72 L152 44 L124 63 Z" fill="#ffb3c6"/>
+    <path d="M126 64 Q154 74 148 112 Q132 104 122 86 Z" fill="#b4b8c8" opacity="0.85"/>
+    <ellipse cx="100" cy="113" rx="5" ry="3.5" fill="#ff8fab"/>
+    <line x1="48" y1="108" x2="64" y2="110" stroke="#4a4058" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="48" y1="116" x2="64" y2="115" stroke="#4a4058" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="152" y1="108" x2="136" y2="110" stroke="#4a4058" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="152" y1="116" x2="136" y2="115" stroke="#4a4058" stroke-width="2.5" stroke-linecap="round"/>
+  `;
+
+  const bodySitting = `
+    <path d="M72 146 Q62 182 82 186 L118 186 Q138 182 128 146 Z" fill="#e6e1ef" stroke="#cfc6dc" stroke-width="2"/>
+    <path d="M126 178 Q162 186 156 164 Q152 154 142 166" fill="none" stroke="#cfc6dc" stroke-width="7" stroke-linecap="round"/>
+  `;
+
+  const sadEyes = `
+    <path d="M68 83 Q78 77 88 83" stroke="#2b2138" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M112 83 Q122 77 132 83" stroke="#2b2138" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <circle cx="79" cy="99" r="12" fill="#1e1629"/>
+    <circle cx="75" cy="95" r="4" fill="#fff"/>
+    <circle cx="83" cy="103" r="2" fill="#fff"/>
+    <circle cx="121" cy="99" r="12" fill="#1e1629"/>
+    <circle cx="117" cy="95" r="4" fill="#fff"/>
+    <circle cx="125" cy="103" r="2" fill="#fff"/>
+    <path d="M94 125 Q100 119 106 125" stroke="#2b2138" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  `;
+
+  let extras = '';
+  switch (pose) {
+    case 'headphones':
+      extras = `
+        ${bodySitting}
+        ${baseHead}
+        <circle cx="79" cy="98" r="11" fill="#1e1629"/><circle cx="76" cy="94" r="3.5" fill="#fff"/>
+        <circle cx="121" cy="98" r="11" fill="#1e1629"/><circle cx="118" cy="94" r="3.5" fill="#fff"/>
+        <path d="M93 122 Q100 129 107 122" stroke="#2b2138" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M40 96 Q40 42 100 42 Q160 42 160 96" fill="none" stroke="#ff5e8e" stroke-width="7"/>
+        <rect x="30" y="84" width="16" height="30" rx="8" fill="#ff5e8e"/>
+        <rect x="154" y="84" width="16" height="30" rx="8" fill="#ff5e8e"/>
+        <text x="158" y="54" font-size="18">🎵</text>
+      `;
+      break;
+    case 'sorry1':
+      extras = `
+        ${bodySitting}
+        ${baseHead}
+        ${sadEyes}
+        <ellipse cx="86" cy="144" rx="10" ry="13" fill="#f3f0f8" stroke="#cfc6dc" stroke-width="2"/>
+        <ellipse cx="114" cy="144" rx="10" ry="13" fill="#f3f0f8" stroke="#cfc6dc" stroke-width="2"/>
+      `;
+      break;
+    case 'sorry2':
+      extras = `
+        ${bodySitting}
+        ${baseHead}
+        ${sadEyes}
+        <ellipse cx="66" cy="112" rx="6" ry="9" fill="#60a5fa" opacity="0.8"/>
+        <ellipse cx="134" cy="112" rx="6" ry="9" fill="#60a5fa" opacity="0.8"/>
+        <ellipse cx="90" cy="138" rx="9" ry="12" fill="#f3f0f8" stroke="#cfc6dc" stroke-width="2"/>
+        <ellipse cx="110" cy="138" rx="9" ry="12" fill="#f3f0f8" stroke="#cfc6dc" stroke-width="2"/>
+      `;
+      break;
+    case 'sorry3':
+      extras = `
+        ${bodySitting}
+        ${baseHead}
+        ${sadEyes}
+        <path d="M90 146 C90 139 100 143 100 149 C100 143 110 139 110 146 C110 155 100 161 100 161 C100 161 90 155 90 146 Z" fill="#ff5e8e"/>
+        <ellipse cx="84" cy="150" rx="8" ry="11" fill="#f3f0f8" stroke="#cfc6dc" stroke-width="2"/>
+        <ellipse cx="116" cy="150" rx="8" ry="11" fill="#f3f0f8" stroke="#cfc6dc" stroke-width="2"/>
+      `;
+      break;
+    case 'sorry4':
+      extras = `
+        ${bodySitting}
+        ${baseHead}
+        ${sadEyes}
+        <path d="M72 135 Q100 155 128 135" stroke="#f3f0f8" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <text x="142" y="65" font-size="20">💔</text>
+      `;
+      break;
+    case 'sorry5':
+      extras = `
+        ${bodySitting}
+        ${baseHead}
+        <path d="M70 98 Q79 90 88 98" stroke="#2b2138" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M112 98 Q121 90 130 98" stroke="#2b2138" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M92 122 Q100 130 108 122" stroke="#2b2138" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="68" cy="112" rx="7" ry="4" fill="#ff8fab" opacity="0.6"/>
+        <ellipse cx="132" cy="112" rx="7" ry="4" fill="#ff8fab" opacity="0.6"/>
+        <text x="142" y="55" font-size="20">🌷</text>
+      `;
+      break;
+    case 'gamer':
+      extras = `
+        ${bodySitting}
+        ${baseHead}
+        <circle cx="79" cy="98" r="10" fill="#1e1629"/><circle cx="76" cy="95" r="3" fill="#fff"/>
+        <circle cx="121" cy="98" r="10" fill="#1e1629"/><circle cx="118" cy="95" r="3" fill="#fff"/>
+        <rect x="68" y="140" width="64" height="32" rx="10" fill="#3b2d54" stroke="#a855f7" stroke-width="2"/>
+        <circle cx="84" cy="156" r="5" fill="#ff5e8e"/>
+        <circle cx="116" cy="156" r="5" fill="#ffd166"/>
+      `;
+      break;
+    case 'love_hug':
+      extras = `
+        ${bodySitting}
+        ${baseHead}
+        <path d="M70 97 Q79 88 88 97" stroke="#2b2138" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M112 97 Q121 88 130 97" stroke="#2b2138" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M84 142 C84 132 100 138 100 148 C100 138 116 132 116 142 C116 156 100 166 100 166 C100 166 84 156 84 142 Z" fill="#ff4d6d"/>
+        <text x="35" y="58" font-size="18">💖</text>
+        <text x="148" y="58" font-size="18">💖</text>
+      `;
+      break;
+    case 'sleepy':
+      extras = `
+        ${bodySitting}
+        ${baseHead}
+        <path d="M70 100 Q79 106 88 100" stroke="#2b2138" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M112 100 Q121 106 130 100" stroke="#2b2138" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle cx="100" cy="124" r="4" fill="#ff8fab"/>
+        <text x="145" y="55" font-size="18">💤</text>
+      `;
+      break;
+    case 'shy':
+      extras = `
+        ${bodySitting}
+        ${baseHead}
+        <ellipse cx="66" cy="112" rx="10" ry="6" fill="#fb7185" opacity="0.75"/>
+        <ellipse cx="134" cy="112" rx="10" ry="6" fill="#fb7185" opacity="0.75"/>
+        <ellipse cx="83" cy="102" rx="13" ry="15" fill="#f3f0f8" stroke="#cfc6dc" stroke-width="2"/>
+        <ellipse cx="117" cy="102" rx="13" ry="15" fill="#f3f0f8" stroke="#cfc6dc" stroke-width="2"/>
+        <text x="142" y="54" font-size="18">🔥</text>
+      `;
+      break;
+    case 'poet':
+      extras = `
+        ${bodySitting}
+        ${baseHead}
+        <circle cx="79" cy="98" r="10" fill="#1e1629"/><circle cx="76" cy="95" r="3" fill="#fff"/>
+        <circle cx="121" cy="98" r="10" fill="#1e1629"/><circle cx="118" cy="95" r="3" fill="#fff"/>
+        <path d="M93 122 Q100 128 107 122" stroke="#2b2138" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <rect x="74" y="142" width="52" height="28" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+        <text x="144" y="55" font-size="18">✨</text>
+      `;
+      break;
+    case 'magic':
+    default:
+      extras = `
+        ${bodySitting}
+        ${baseHead}
+        <circle cx="79" cy="98" r="10" fill="#1e1629"/><circle cx="76" cy="95" r="3.5" fill="#fff"/>
+        <circle cx="121" cy="98" r="10" fill="#1e1629"/><circle cx="118" cy="95" r="3.5" fill="#fff"/>
+        <path d="M93 122 Q100 128 107 122" stroke="#2b2138" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <text x="34" y="62" font-size="18">✨</text>
+        <text x="146" y="54" font-size="18">🌸</text>
+      `;
+  }
+  return `<svg viewBox="0 0 200 200">${extras}</svg>`;
+}
+
+// ==========================================
+// 3. 100 REASONS DATA (17 PAGES x ~6 ITEMS)
+// ==========================================
+const REASONS_100 = [
+  "Твой голос, от которого сразу становится тепло, даже если за окном мороз.",
+  "То, как ты смеёшься — это самый любимый звук в моей жизни.",
+  "Твои глаза, в которых я готов тонуть снова и снова.",
+  "Наши ночные посиделки в Discord, когда время просто перестаёт существовать.",
+  "То, как мы вместе смотрим «Дневники вампира» и обсуждаем каждый момент.",
+  "Твоя нежность, которая лечит лучше любых слов.",
+  "То, что ты появилась в моей жизни 6 сентября и перевернула весь мой мир.",
+  "Наш день — 11 сентября, который я всегда буду беречь в сердце.",
+  "То, как ты умеешь поддержать даже на расстоянии в сотни километров.",
+  "Твоя искренность — с тобой не нужно притворяться, можно просто быть собой.",
+  "Твоя улыбка, ради которой хочется сворачивать горы.",
+  "То, как мило ты злишься или дуешься.",
+  "Твоя забота, которую я чувствую в каждом твоём сообщении.",
+  "То, что даже в самый тяжёлый день мысль о тебе даёт мне силы.",
+  "Твоя красота — естественная, настоящая, от которой перехватывает дыхание.",
+  "То, как ты слушаешь меня, даже когда я несу полную чушь.",
+  "Наши общие мечты о том дне, когда расстояние наконец исчезнет.",
+  "Твоё чувство юмора — ты понимаешь меня с полуслова.",
+  "То, как ты делаешь меня лучше просто тем, что ты есть.",
+  "Твоя доброта и большое, чистое сердце.",
+  "То, как приятно засыпать, зная, что завтра я снова услышу тебя.",
+  "Твои голосовые сообщения, которые я переслушиваю по несколько раз.",
+  "То, как ты умеешь создавать уют даже через экран телефона.",
+  "Твоя хрупкость, которую мне хочется оберегать от всего мира.",
+  "То, что ты — мой самый близкий человек и лучший друг.",
+  "Твоя уникальность — таких, как ты, больше нет во всей вселенной.",
+  "То, как ты вдохновляешь меня делать для тебя приятные сюрпризы.",
+  "Наши маленькие секреты и шутки, понятные только нам двоим.",
+  "То, как сильно бьётся моё сердце, когда на экране загорается твоё имя.",
+  "Твоя терпеливость ко мне, даже когда я туплю или что-то забываю.",
+  "То, как ты умеешь радоваться мелочам.",
+  "Твой характер — сильный, но невероятно мягкий рядом со мной.",
+  "То, как ты смотришь на мир по-особенному красиво.",
+  "Каждая минута, проведённая с тобой в звонке.",
+  "То, что с тобой я понял, что значит любить по-настоящему.",
+  "Твоя честность и открытость.",
+  "То, как ты умеешь успокоить меня одним словом.",
+  "Твои милые привычки, которые я замечаю всё больше с каждым днём.",
+  "То, что ты веришь в меня, даже когда я сам в себе сомневаюсь.",
+  "Твоё тепло, которое пробивается сквозь любые километры.",
+  "То, как ты умеешь сделать обычный вечер особенным.",
+  "Твоя нежная душа.",
+  "То, что ради тебя хочется становиться сильнее и мудрее.",
+  "Наши бесконечные переписки до глубокой ночи.",
+  "То, как ты произносишь моё имя.",
+  "Твоя естественность — ты прекрасна в любую секунду.",
+  "То, что ты не боишься показывать свои настоящие чувства.",
+  "Твоя мудрость не по годам.",
+  "То, как ты умеешь согреть меня одной только улыбкой на вебке.",
+  "Твоя преданность и верность.",
+  "То, что рядом с тобой исчезает любая тревога.",
+  "Твои мечты, в которых я очень хочу быть рядом.",
+  "То, как ты умеешь удивлять.",
+  "Твоя лёгкость и жизнерадостность.",
+  "То, что ты принимаешь меня со всеми моими недостатками.",
+  "Каждый твой «спокойной ночи» перед сном.",
+  "Каждый твой «доброе утро», с которого начинается мой день.",
+  "То, как сильно я скучаю по тебе, даже если мы попрощались 5 минут назад.",
+  "Твоя женственность и грация.",
+  "То, что ты — моё главное счастье.",
+  "Твоя способность находить свет даже в пасмурные дни.",
+  "То, как ты заботишься о тех, кто тебе дорог.",
+  "Наши планы на будущее, от которых внутри всё замирает.",
+  "То, что ты никогда не сдаёшься.",
+  "Твоя чуткость — ты чувствуешь моё настроение без слов.",
+  "То, как ты смеёшься над моими шутками.",
+  "Твоя скромность, которая делает тебя ещё прекраснее.",
+  "То, что ты выбрала меня.",
+  "Твои тёплые слова, которые я храню в памяти.",
+  "То, как ты умеешь вдохновлять меня на творчество.",
+  "Твоя энергия, которая заряжает меня.",
+  "То, что с тобой даже молчание в звонке кажется уютным.",
+  "Твоя искренность в каждом взгляде.",
+  "То, что ты — моя Руфочка.",
+  "Твоя способность прощать и понимать.",
+  "То, как красиво ты мыслишь.",
+  "Твоё терпение, когда я занят учёбой или делами.",
+  "То, что ты всегда в моих мыслях, чем бы я ни занимался.",
+  "Твоя нежность в голосе, когда ты сонная.",
+  "То, как ты реагируешь на мои маленькие подарки.",
+  "Твоя душа, в которой столько света.",
+  "То, что ты стала для меня всем.",
+  "Твоя улыбка, которая освещает даже самый тёмный вечер.",
+  "То, что я могу доверить тебе абсолютно всё.",
+  "Твоя неповторимость в каждой детали.",
+  "То, как ты умеешь ждать и верить.",
+  "Твоё сердце, которое умеет так сильно любить.",
+  "То, что каждая песня в плейлисте напоминает мне о тебе.",
+  "Твоя мягкость и теплота.",
+  "То, что ты делаешь мою жизнь осмысленной.",
+  "Твои глаза, в которых отражается вся моя любовь.",
+  "То, как мы понимаем друг друга без лишних объяснений.",
+  "Твоя поддержка в любые моменты.",
+  "То, что ты — моё самое дорогое сокровище.",
+  "Твоя любовь, которая даёт мне крылья.",
+  "То, что я хочу прожить с тобой ещё тысячи таких дней.",
+  "Твоя красота внутри и снаружи.",
+  "То, что без тебя я просто не представляю своё завтра.",
+  "То, что ты — моя единственная и любимая.",
+  "Просто за то, что ты есть на этом свете, Руфина ❤️"
+];
+
+let lovedReasons = new Set();
+let roomDay = false;
+let gameScore = 0;
+let heartsCaught = 0;
+let catTapCount = 0;
+let scratchedCount = 0;
+let goldenTicketShown = false;
+
+// ==========================================
+// 4. 44 PAGES CONFIGURATION
+// ==========================================
+const PAGES = [
+  // PAGE 1: Intro + Headphones + Music Choice
+  {
+    badge: "Начало • Включи звук",
+    cat: "headphones",
+    catSize: "small",
+    catNote: "Котёнок уже в наушниках 🎧",
+    help: "Нажми на верхнюю панель с музыкой, чтобы выбрать любую песню из плейлиста, которая тебе сейчас по душе. Когда будешь готова — жми «Дальше».",
+    render: () => `
+      <h1>Настройся на наш вайб 🎧</h1>
+      <p class="story-text">
+        Я собрал для тебя специальный плейлист сверху — там и <b>Хаски — Ветром, снегом, зноем</b>, и треки, которые цепляют за душу.<br><br>
+        Выбери сверху ту песню, под которую тебе сейчас хочется получить удовольствие и просто расслабиться. А я буду рядом на каждой странице...
+      </p>
+      <button class="btn-secondary" style="width:100%; margin-top:12px;" onclick="togglePlaylist()">🎶 Открыть плейлист и выбрать трек</button>
+    `
+  },
+  // PAGE 2: Deep Love Intro
+  {
+    badge: "От всего сердца",
+    cat: "love_hug",
+    catSize: "small",
+    catNote: "Этот котик нежно тебя обнимает",
+    help: "Просто прочитай эти строки и почувствуй, как сильно ты нужна. Можешь тапать по котику — он реагирует на прикосновения!",
+    render: () => `
+      <h2>Ты — моё главное «навсегда» ❤️</h2>
+      <p class="story-text">
+        Руфина, прежде чем ты пойдёшь дальше, я хочу, чтобы ты знала одну самую важную вещь.<br><br>
+        Я безумно тебя люблю. Ты нужна мне как воздух — в каждом моём утре, в каждом вечере, в каждом нашем звонке и даже в тишине, когда мы просто молчим вдвоём. Ты сделала мою жизнь настоящей.
+      </p>
+    `
+  },
+  // PAGE 3: Apology Part 1 (LARGE KITTEN)
+  {
+    badge: "Прости меня • 1 / 5",
+    cat: "sorry1",
+    catSize: "large",
+    catNote: "Погладь котика, ему очень грустно...",
+    help: "Это искренние слова от меня для тебя. Не спеши, просто прочитай.",
+    render: () => `
+      <h2>Прости моя любимая (1) 🥺</h2>
+      <p class="story-text">
+        Прости меня за всё, что я не могу сделать для тебя даже самого простого.<br><br>
+        За то, что я бываю глупым, многого не знаю, не запоминаю какие-то важные для тебя мелочи... Прости меня за это, пожалуйста.
+      </p>
+    `
+  },
+  // PAGE 4: Apology Part 2 (LARGE KITTEN)
+  {
+    badge: "Прости меня • 2 / 5",
+    cat: "sorry2",
+    catSize: "large",
+    catNote: "Котёнок опустил ушки и просит прощения",
+    help: "Продолжение моих извинений. Я правда стараюсь стать лучше ради тебя.",
+    render: () => `
+      <h2>Мне правда очень стыдно...</h2>
+      <p class="story-text">
+        Иногда я сам злюсь на себя за то, что не могу оказаться рядом в ту же секунду, обнять тебя, забрать все твои переживания и сделать всё идеально.<br><br>
+        Я ошибаюсь, туплю, бываю невнимательным — но ни на секунду не перестаю дорожить тобой больше всего на свете.
+      </p>
+    `
+  },
+  // PAGE 5: Apology Part 3 (LARGE KITTEN)
+  {
+    badge: "Прости меня • 3 / 5",
+    cat: "sorry3",
+    catSize: "large",
+    catNote: "Держит маленькое сердечко в лапках",
+    help: "Каждое слово здесь написано от чистого сердца.",
+    render: () => `
+      <h2>Ты заслуживаешь самого лучшего</h2>
+      <p class="story-text">
+        Мне больно от мысли, что я могу расстроить тебя или не оправдать твоих ожиданий.<br><br>
+        Я учусь, стараюсь, запоминаю, потому что ты — единственный человек, ради которого я готов меняться и расти каждый день.
+      </p>
+    `
+  },
+  // PAGE 6: Apology Part 4 - Soul tearing (LARGE KITTEN)
+  {
+    badge: "Прости меня • 4 / 5",
+    cat: "sorry4",
+    catSize: "large",
+    catNote: "Душа разрывается от любви к тебе...",
+    help: "Самые честные чувства без фильтров.",
+    render: () => `
+      <h2>Без тебя никак...</h2>
+      <p class="story-text" style="font-style:italic; color:#ffd6e5;">
+        «...ну вообще я не могу без тебя дышать, у меня душа разрывается, от любви к тебе которую я не могу дать тебе, и я тебя очень сильно люблю...»
+      </p>
+    `
+  },
+  // PAGE 7: Apology Part 5 - Transition to Fun (LARGE KITTEN)
+  {
+    badge: "Для тебя • 5 / 5",
+    cat: "sorry5",
+    catSize: "large",
+    catNote: "Котёнок принёс тебе цветочек 🌷",
+    help: "Дальше тебя ждут игры, стихи, секретики и 100 слов о моей любви к тебе!",
+    render: () => `
+      <h2>Я очень старался для тебя ✨</h2>
+      <p class="story-text">
+        «...а сейчас ну, проведи время хорошо, я вроде постарался...»<br><br>
+        Улыбнись, моя девочка. Дальше я приготовил для тебя наш уютный мир, мини-игры с пасхалками, стихи и много-много нежности. Погнали!
+      </p>
+    `
+  },
+  // PAGE 8: Game 1 - Cozy Room (with secret moon easter egg)
+  {
+    badge: "Игра 1 • Наша уютная комната",
+    cat: "gamer",
+    catSize: "small",
+    catNote: "Котёнок зашёл в комнату",
+    help: "Нажимай на разные предметы в комнате (окно, луну, ноут, котиков, гирлянду), чтобы найти все пасхалки!",
+    render: () => `
+      <h2>Наша комната на двоих 🏠</h2>
+      <p style="font-size:12px; color:var(--text-muted);">Нажимай на предметы внутри комнаты (и попробуй нажать на луну в окне 😉):</p>
+      <div class="room-scene ${roomDay ? 'day-mode' : ''}" id="roomScene">
+        <div class="room-hotspot" style="top:14px; left:14px;" onclick="toggleRoomDay()">🪟 Окно</div>
+        <div class="room-hotspot" style="top:14px; left:92px; padding:6px 8px;" onclick="showToast('🌙 Пасхалка! Помнишь, как мы сидим до 2 ночи, и я не хочу ложиться спать, лишь бы ещё минуту слышать твой голос?')">🌙</div>
+        <div class="room-hotspot" style="top:14px; right:14px;" onclick="showToast('✨ Гирлянда светится так же тепло, как твои глаза!')">💡 Гирлянда</div>
+        <div class="room-hotspot" style="top:88px; left:24px;" onclick="showToast('💻 В Discord идёт звонок: Xomak & Rufa — в сети 24/7 ❤️')">💻 Ноут</div>
+        <div class="room-hotspot" style="top:92px; right:20px;" onclick="nextTrack(); showToast('🎵 Включил следующий трек для атмосферы!')">📻 Колонка</div>
+        <div class="room-hotspot" style="bottom:16px; left:50%; transform:translateX(-50%);" onclick="spawnHearts(8); showToast('🐱 Котята Xomak и Rufa мурчат и трутся носиками!')">🐱 Xomak & Rufa</div>
+      </div>
+    `
+  },
+  // PAGE 9: Live Relationship Timer
+  {
+    badge: "Игра 1 • Наше время",
+    cat: "magic",
+    catSize: "small",
+    catNote: "Считает каждую секунду вместе",
+    help: "Это живой таймер, который отсчитывает, сколько времени прошло с 11 сентября 2026 года — дня, когда мы начали встречаться.",
+    render: () => {
+      setTimeout(updateLoveTimer, 50);
+      return `
+        <h2>Сколько мы уже вместе ⏳</h2>
+        <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">С 11 сентября 2026 года прошло уже:</p>
+        <div id="loveTimerBox" style="background:rgba(255,94,142,0.14); border:1px solid var(--accent); border-radius:16px; padding:16px; text-align:center; font-weight:800; font-size:17px; color:#fff;">
+          Загрузка времени...
+        </div>
+        <p class="story-text" style="margin-top:12px; font-size:13px;">
+          И каждая из этих секунд — лучшая в моей жизни, потому что в ней есть ты, Руфина.
+        </p>
+      `;
+    }
+  },
+  // PAGE 10: Jar of Wishes
+  {
+    badge: "Игра 1 • Баночка нежности",
+    cat: "love_hug",
+    catSize: "small",
+    catNote: "Достаёт записку из баночки",
+    help: "Нажимай на кнопку «Достать записку», чтобы вытянуть случайное тёплое послание из нашей баночки.",
+    render: () => `
+      <h2>Волшебная баночка для тебя 🫙</h2>
+      <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">Когда грустно или скучаешь — вытяни записку:</p>
+      <div id="jarNoteBox" style="min-height:90px; background:rgba(255,255,255,0.05); border-radius:16px; padding:16px; display:flex; align-items:center; justify-content:center; text-align:center; font-size:14px; font-weight:600; border:1px dashed var(--gold);">
+        Нажми на кнопку ниже, чтобы открыть записку ✨
+      </div>
+      <button class="btn-primary" onclick="pullJarNote()">💌 Достать записку</button>
+    `
+  },
+  // PAGE 11: Discord Movie Night Selector
+  {
+    badge: "Игра 1 • Наш вечер в Discord",
+    cat: "sleepy",
+    catSize: "small",
+    catNote: "Готовит плед и вкусняшки",
+    help: "Выбери сценарий нашего следующего совместного вечера в Discord, и скопируй его, чтобы отправить мне!",
+    render: () => `
+      <h2>Выбери наш идеальный вечер 🎬</h2>
+      <p style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">Нажми на вариант, который хочешь сегодня:</p>
+      <div class="reasons-list">
+        <div class="reason-pill" onclick="copyText('Хочу наш вечер: Смотрим «Дневники вампира» под пледом в Discord 🧛‍♂️❤️')">🧛‍♂️ Смотрим «Дневники вампира» и обсуждаем всё</div>
+        <div class="reason-pill" onclick="copyText('Хочу наш вечер: Просто болтаем до ночи под нашу музыку 🎧🌙')">🎧 Просто болтаем до глубокой ночи под нашу музыку</div>
+        <div class="reason-pill" onclick="copyText('Хочу наш вечер: Играем во что-нибудь вдвоём и смеёмся 🎮✨')">🎮 Играем во что-нибудь вдвоём и смеёмся</div>
+        <div class="reason-pill" onclick="copyText('Хочу наш вечер: Засыпаем вместе в звонке 💤💞')">💤 Засыпаем вместе в звонке, не кладя трубку</div>
+      </div>
+    `
+  },
+  // PAGE 12: Game 2 Intro - Kittens Across Distance
+  {
+    badge: "Игра 2 • Котята на расстоянии",
+    cat: "magic",
+    catSize: "small",
+    catNote: "Готовится бежать к тебе!",
+    help: "На следующей странице тебя ждёт мини-игра: помогай котёнку Xomak перепрыгивать километры и собирать сердечки, чтобы добежать до кошечки Rufa!",
+    render: () => `
+      <h2>Километры нам не помеха 🐾</h2>
+      <p class="story-text">
+        Даже если между нами сейчас расстояние, мой котёнок готов пробежать через любые преграды, лишь бы добраться до тебя.<br><br>
+        На следующей странице помоги ему добежать до кошечки Rufa — тапай по экрану, чтобы прыгать! (И лови золотую звёздочку ⭐ — там пасхалка).
+      </p>
+    `
+  },
+  // PAGE 13: Game 2 Playable Runner (with Golden Star Easter Egg)
+  {
+    badge: "Игра 2 • Беги к Руфе!",
+    cat: "gamer",
+    catSize: "small",
+    catNote: "Тапай по полю, чтобы прыгать!",
+    help: "Нажимай на игровое поле (или кнопку «Прыжок»), чтобы котёнок перепрыгивал препятствия и собирал сердечки. Собери 5 сердечек, чтобы встретиться с Rufa!",
+    render: () => {
+      setTimeout(initRunnerGame, 60);
+      return `
+        <h2>Помоги котёнку добежать 🏃‍♂️💨</h2>
+        <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700;">
+          <span>Сердечки: <span id="runScore" style="color:var(--accent);">0</span> / 5</span>
+          <span id="runStatus" style="color:var(--gold);">В пути к Руфе...</span>
+        </div>
+        <canvas id="runnerCanvas" class="game-canvas" width="380" height="185"></canvas>
+        <button class="btn-primary" id="jumpBtn" style="margin-top:4px;">⬆️ Прыгнуть!</button>
+      `;
+    }
+  },
+  // PAGE 14: Coupons Part 1
+  {
+    badge: "Игра 2 • Награда: Купоны",
+    cat: "love_hug",
+    catSize: "small",
+    catNote: "Держит купоны для своей принцессы",
+    help: "Нажми «Активировать» на любом купоне — текст скопируется, и ты сможешь сразу скинуть его мне в Telegram!",
+    render: () => `
+      <h2>Твои купоны желаний 🎟️</h2>
+      <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">Официально действительны в любое время дня и ночи:</p>
+      <div class="coupon-card">
+        <div>
+          <div style="font-weight:800; font-size:13px;">🤗 Бесконечные обнимашки</div>
+          <div style="font-size:11px; color:var(--text-muted);">При встрече зацелую и не отпущу</div>
+        </div>
+        <button class="btn-secondary" onclick="copyText('Активирую купон: Бесконечные обнимашки и поцелуи при встрече! 🤗❤️')">Взять</button>
+      </div>
+      <div class="coupon-card">
+        <div>
+          <div style="font-weight:800; font-size:13px;">🍫 Вкусняшка по первому требованию</div>
+          <div style="font-size:11px; color:var(--text-muted);">Baby Fox, шоколадки или всё, что захочешь</div>
+        </div>
+        <button class="btn-secondary" onclick="copyText('Активирую купон: Срочная доставка вкусняшек для Руфы! 🍫✨')">Взять</button>
+      </div>
+    `
+  },
+  // PAGE 15: Coupons Part 2
+  {
+    badge: "Игра 2 • Ещё купоны",
+    cat: "magic",
+    catSize: "small",
+    catNote: "Всё, что пожелаешь!",
+    help: "Выбирай любой купон — я обязан выполнить его без лишних вопросов!",
+    render: () => `
+      <h2>Особые привилегии Руфины 👑</h2>
+      <div class="coupon-card">
+        <div>
+          <div style="font-weight:800; font-size:13px;">📞 Звонок в любую секунду</div>
+          <div style="font-size:11px; color:var(--text-muted);">Брошу все дела, чтобы просто поговорить</div>
+        </div>
+        <button class="btn-secondary" onclick="copyText('Активирую купон: Срочный звонок прямо сейчас! 📞💞')">Взять</button>
+      </div>
+      <div class="coupon-card">
+        <div>
+          <div style="font-weight:800; font-size:13px;">✨ Любое твоё желание</div>
+          <div style="font-size:11px; color:var(--text-muted);">Золотой купон без ограничений</div>
+        </div>
+        <button class="btn-secondary" onclick="copyText('Активирую ЗОЛОТОЙ КУПОН на любое моё желание! 👑🔥')">Взять</button>
+      </div>
+    `
+  },
+  // PAGE 16: Love Quiz
+  {
+    badge: "Игра 2 • Мини-квиз про нас",
+    cat: "poet",
+    catSize: "small",
+    catNote: "Проверяет нашу память",
+    help: "Нажми на правильный ответ в каждом вопросе о нашей истории!",
+    render: () => `
+      <h2>Насколько хорошо мы помним? 💭</h2>
+      <p style="font-size:12px; font-weight:700; margin-bottom:6px;">1. Когда мы с тобой познакомились?</p>
+      <div style="display:flex; gap:8px; margin-bottom:12px;">
+        <button class="btn-secondary" style="flex:1;" onclick="this.style.background='#16a34a'; showToast('Верно! 6 сентября — самый счастливый день! ❤️')">6 сентября</button>
+        <button class="btn-secondary" style="flex:1;" onclick="showToast('Не-а, чуть раньше 😉')">15 сентября</button>
+      </div>
+      <p style="font-size:12px; font-weight:700; margin-bottom:6px;">2. Кто самая красивая девочка на свете?</p>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-secondary" style="flex:1;" onclick="this.style.background='#16a34a'; spawnHearts(8); showToast('1000% истина! Моя Руфочка ❤️')">Руфина</button>
+        <button class="btn-secondary" style="flex:1;" onclick="this.style.background='#16a34a'; spawnHearts(8); showToast('И этот вариант тоже про Руфину! ❤️')">Моя Руфочка</button>
+      </div>
+    `
+  },
+  // PAGE 17: Game 3 Intro - Scratch Cards
+  {
+    badge: "Игра 3 • Секретные карточки",
+    cat: "magic",
+    catSize: "small",
+    catNote: "Приготовил секретики под защитным слоем",
+    help: "На следующих двух страницах нужно водить пальцем по серым карточкам, как по лотерейному билету, чтобы стереть слой и открыть послания.",
+    render: () => `
+      <h2>Сотри и узнай секрет 🪄</h2>
+      <p class="story-text">
+        Я спрятал для тебя несколько тёплых воспоминаний и признаний под защитным слоем.<br><br>
+        Просто поводи пальцем по карточкам на следующих страницах, чтобы открыть их все. (Если сотрёшь все 4 карточки — откроется секретный золотой билет! 🎫)
+      </p>
+    `
+  },
+  // PAGE 18: Scratch Cards Set 1
+  {
+    badge: "Игра 3 • Сотри пальцем (1/2)",
+    cat: "love_hug",
+    catSize: "small",
+    catNote: "Три пальчиком по карточкам!",
+    help: "Проведи пальцем по каждой карточке, чтобы стереть серебристый слой и прочитать, что внутри.",
+    render: () => {
+      setTimeout(() => initScratchCards([
+        "06.09.2026 — день, когда я встретил своё счастье ✨",
+        "11.09.2026 — день, когда ты стала моей девушкой ❤️",
+        "Твой смех — моя любимая мелодия 🎶",
+        "Я скучаю по тебе каждую секунду 💞"
+      ]), 60);
+      return `
+        <h2>Сотри карточки пальцем 👆</h2>
+        <div class="scratch-grid" id="scratchGrid"></div>
+      `;
+    }
+  },
+  // PAGE 19: Scratch Cards Set 2
+  {
+    badge: "Игра 3 • Сотри пальцем (2/2)",
+    cat: "shy",
+    catSize: "small",
+    catNote: "Тут ещё 4 секретика...",
+    help: "Сотри эти карточки так же, как предыдущие! Когда откроешь все — появится секретная пасхалка.",
+    render: () => {
+      setTimeout(() => initScratchCards([
+        "Мечтаю обнять тебя так крепко, чтобы время замерло 🤗",
+        "Ты самая нежная и родная девочка на свете 🌸",
+        "Спасибо за каждый наш ночной разговор 🌙",
+        "Люблю тебя сильнее, чем можно сказать словами 💖"
+      ]), 60);
+      return `
+        <h2>Ещё немного секретов ✨</h2>
+        <div class="scratch-grid" id="scratchGrid"></div>
+      `;
+    }
+  },
+  // PAGE 20: Bonus Mini-Game - Catch Hearts
+  {
+    badge: "Бонус-игра • Ловец сердец",
+    cat: "gamer",
+    catSize: "small",
+    catNote: "Лови падающие сердечки!",
+    help: "Нажимай на падающие сердечки! Набери 10 сердечек (а на 15 откроется секретная пасхалка!).",
+    render: () => {
+      setTimeout(initHeartCatcher, 60);
+      return `
+        <h2>Поймай мою любовь 💖</h2>
+        <div style="font-size:12px; font-weight:700; margin-bottom:6px;">Поймано: <span id="caughtCount" style="color:var(--accent);">0</span> сердечек</div>
+        <div id="catchZone" style="position:relative; height:210px; background:rgba(255,255,255,0.04); border-radius:16px; border:1px solid var(--border-glass); overflow:hidden;"></div>
+      `;
+    }
+  },
+  // PAGE 21: Poetry 1
+  {
+    badge: "Стихи для тебя • 1 / 4",
+    cat: "poet",
+    catSize: "small",
+    catNote: "Читает тебе стихи вслух",
+    help: "Просто прочувствуй каждую строчку — эти стихи посвящены тебе.",
+    render: () => `
+      <h2>Когда между нами километры 🌙</h2>
+      <div class="poem-box">
+        Пусть разделяют города и ночи,<br>
+        Но я тебя сквозь расстоянье слышу.<br>
+        Ты для меня важнее всех пророчеств,<br>
+        Ты — та, кем я живу и кем дышу.<br><br>
+        И пусть экран сейчас между руками,<br>
+        Но сердце бьётся в унисон с твоим.<br>
+        Мы все преграды перейдём шагами,<br>
+        И целый мир оставим нам двоим.
+      </div>
+    `
+  },
+  // PAGE 22: Poetry 2
+  {
+    badge: "Стихи для тебя • 2 / 4",
+    cat: "love_hug",
+    catSize: "small",
+    catNote: "Согревает своим теплом",
+    help: "Стихи о твоих глазах и улыбке.",
+    render: () => `
+      <h2>О твоих глазах ✨</h2>
+      <div class="poem-box">
+        В твоих глазах — безбрежный океан,<br>
+        Где я готов тонуть без сожаленья.<br>
+        Ты — мой единственный, святой дурман,<br>
+        Моё спасенье и моё вдохновенье.<br><br>
+        Когда ты улыбаешься в ответ,<br>
+        Весь серый мир становится светлее.<br>
+        Тебя прекрасней во вселенной нет,<br>
+        И никого на свете нет роднее.
+      </div>
+    `
+  },
+  // PAGE 23: Poetry 3
+  {
+    badge: "Стихи для тебя • 3 / 4",
+    cat: "poet",
+    catSize: "small",
+    catNote: "Записывает каждое слово в сердце",
+    help: "Ещё немного душевных строк для моей Руфочки.",
+    render: () => `
+      <h2>Ты — мой дом 🏡</h2>
+      <div class="poem-box">
+        Дом — это не стены и не крыша,<br>
+        Дом — это где ждёт меня твой взгляд.<br>
+        Где я твой тихий шёпот слышу,<br>
+        Где я тебе безмерно рад.<br><br>
+        С тобой не страшен холод зимний,<br>
+        И не страшна ночная мгла.<br>
+        Спасибо, что ты стала смыслом,<br>
+        Спасибо, что меня нашла.
+      </div>
+    `
+  },
+  // PAGE 24: Poetry 4
+  {
+    badge: "Стихи для тебя • 4 / 4",
+    cat: "magic",
+    catSize: "small",
+    catNote: "Готовит особенный сюрприз дальше...",
+    help: "Последнее стихотворение перед очень личной главой...",
+    render: () => `
+      <h2>Обещание тебе 💍</h2>
+      <div class="poem-box">
+        Я буду рядом в шторм и в тишину,<br>
+        Я сберегу твой смех и твои слёзы.<br>
+        Я за тебя любую тьму пройду,<br>
+        Согрею руки в самые морозы.<br><br>
+        Ты только верь мне и держи ладонь,<br>
+        Сквозь расстоянье я к тебе приеду.<br>
+        В моей душе горит твой огонь,<br>
+        И я пойду за ним по следу.
+      </div>
+    `
+  },
+  // PAGE 25: Sensual / 18+ Intimacy Chapter 1
+  {
+    badge: "18+ • Когда гаснет свет 🔥",
+    cat: "shy",
+    catSize: "small",
+    sensual: true,
+    catNote: "Котёнок смущённо прикрыл глазки лапками 🙈",
+    help: "Нажимай на карточки ниже, чтобы открыть сокровенные признания о том, как сильно я хочу чувствовать тебя рядом.",
+    render: () => `
+      <h2>Ближе, чем просто слова... 🕯️</h2>
+      <p style="font-size:12px; color:#fda4af; margin-bottom:10px;">Нажми на каждую карточку, чтобы приоткрыть мои мысли ночью:</p>
+      <div class="touch-card" onclick="this.classList.toggle('revealed')">
+        <div style="font-weight:700; font-size:13px; color:#ffe4e6;">💋 Прикосновения, от которых сносит крышу</div>
+        <div style="font-size:12px; color:#fecdd3; margin-top:6px;">
+          Знаешь, о чём я думаю ночами? О том, как мои руки наконец коснутся твоей талии, как я прижму тебя к себе вплотную и почувствую твоё горячее дыхание на своей шее...
+        </div>
+      </div>
+      <div class="touch-card" onclick="this.classList.toggle('revealed')">
+        <div style="font-weight:700; font-size:13px; color:#ffe4e6;">🔥 Медленно и без спешки</div>
+        <div style="font-size:12px; color:#fecdd3; margin-top:6px;">
+          Я хочу целовать каждый сантиметр тебя — нежно, долго, до дрожи и мурашек по коже, пока у нас обоих не перехватит дыхание и мир вокруг не перестанет существовать.
+        </div>
+      </div>
+      <div class="touch-card" onclick="this.classList.toggle('revealed')">
+        <div style="font-weight:700; font-size:13px; color:#ffe4e6;">🌙 Только ты и я в темноте</div>
+        <div style="font-size:12px; color:#fecdd3; margin-top:6px;">
+          Твой тихий шёпот на ухо, переплетённые пальцы и та самая близость, где не нужно слов — только страсть, нежность и полное растворение друг в друге.
+        </div>
+      </div>
+    `
+  },
+  // PAGE 26: Sensual / 18+ Night Coupons
+  {
+    badge: "18+ • Приватные купоны 🍷",
+    cat: "shy",
+    catSize: "small",
+    sensual: true,
+    catNote: "Тссс, это только между нами двоими...",
+    help: "Эти купоны созданы для наших самых жарких ночей. Нажми «Забрать», чтобы сохранить и отправить мне код.",
+    render: () => `
+      <h2>То, что останется между нами 🖤</h2>
+      <p style="font-size:12px; color:#fda4af; margin-bottom:10px;">Активируй любой, когда захочешь пошалить или остаться со мной наедине:</p>
+      <div class="coupon-card sensual-coupon">
+        <div>
+          <div style="font-weight:800; font-size:13px; color:#ffe4e6;">🔥 Ночь без правил и тормозов</div>
+          <div style="font-size:11px; color:#fecdd3;">Вся ночь принадлежит только нашим желаниям</div>
+        </div>
+        <button class="btn-secondary" style="border-color:#fb7185;" onclick="copyText('🔥 Секретный код: Активирую купон на ночь без правил... 💋')">Забрать</button>
+      </div>
+      <div class="coupon-card sensual-coupon">
+        <div>
+          <div style="font-weight:800; font-size:13px; color:#ffe4e6;">💋 Поцелуи там, где скажешь</div>
+          <div style="font-size:11px; color:#fecdd3;">Выполняю любой твой каприз наедине</div>
+        </div>
+        <button class="btn-secondary" style="border-color:#fb7185;" onclick="copyText('💋 Секретный код: Хочу твои поцелуи и прикосновения... 🔥')">Забрать</button>
+      </div>
+      <div class="coupon-card sensual-coupon">
+        <div>
+          <div style="font-weight:800; font-size:13px; color:#ffe4e6;">🍷 Откровенный разговор 18+</div>
+          <div style="font-size:11px; color:#fecdd3;">Никаких стеснений — говорим всё, чего хочется</div>
+        </div>
+        <button class="btn-secondary" style="border-color:#fb7185;" onclick="copyText('🍷 Секретный код: Включаем режим 18+ прямо сегодня ночью...')">Забрать</button>
+      </div>
+    `
+  }
+];
+
+// Dynamically add 17 pages of "100 Reasons Why I Love You" (Pages 27 to 43)
+const CAT_POSES_CYCLE = ["love_hug", "magic", "poet", "gamer", "sleepy", "headphones", "shy"];
+for (let p = 0; p < 17; p++) {
+  const startIdx = p * 6;
+  const slice = REASONS_100.slice(startIdx, startIdx + 6);
+  const pose = CAT_POSES_CYCLE[p % CAT_POSES_CYCLE.length];
+  PAGES.push({
+    badge: `100 слов о любви • Часть ${p + 1} / 17`,
+    cat: pose,
+    catSize: "small",
+    catNote: `Отмечено сердечком: ${lovedReasons.size} / 100`,
+    help: "Нажимай на каждую причину, чтобы поставить ей сердечко ❤️ и собрать все 100!",
+    render: () => `
+      <h2>100 причин любить тебя (${startIdx + 1}–${startIdx + slice.length})</h2>
+      <div class="reasons-list">
+        ${slice.map((text, idx) => {
+          const num = startIdx + idx + 1;
+          const isLoved = lovedReasons.has(num);
+          return `
+            <div class="reason-pill ${isLoved ? 'loved' : ''}" onclick="toggleReason(${num}, this)">
+              <span class="reason-num">#${num}</span>
+              <span style="flex:1;">${text}</span>
+              <span>${isLoved ? '❤️' : '🤍'}</span>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `
+  });
+}
+
+// PAGE 44: Grand Finale
+PAGES.push({
+  badge: "Финал • Навсегда твой",
+  cat: "love_hug",
+  catSize: "small",
+  catNote: "Обнимает тебя крепко-крепко ❤️",
+  help: "Нажми на кнопку «Отправить салют любви», чтобы запустить сердечки!",
+  render: () => `
+    <h1 style="font-size:21px; text-align:center;">Руфина, я тебя люблю ❤️</h1>
+    <p class="story-text" style="text-align:center; font-size:15px; margin:12px 0;">
+      <b>Руфина, я тебя люблю, очень сильно люблю по-настоящему, ты самая ценная у меня и самое дорогое, что у меня есть, прости за всё.</b>
+    </p>
+    <p class="handwriting" style="text-align:center; margin-bottom:12px;">
+      Твой навсегда ❤️
+    </p>
+    <button class="btn-primary" onclick="spawnHearts(25); showToast('Я безумно тебя люблю, Руфочка! 💖')">🎆 Запустить салют любви</button>
+  `
+});
+
+// ==========================================
+// 5. NAVIGATION & INTERACTIONS
+// ==========================================
+let currentPage = 0;
+let activeGameCleanup = null;
+
+function renderPage() {
+  if (activeGameCleanup) {
+    activeGameCleanup();
+    activeGameCleanup = null;
+  }
+
+  const page = PAGES[currentPage];
+  const stage = document.getElementById('mainStage');
+  const total = PAGES.length;
+
+  document.body.classList.toggle('sensual-theme', Boolean(page.sensual));
+  document.getElementById('pageCounter').textContent = `${currentPage + 1} / ${total}`;
+  document.getElementById('progressFill').style.width = `${((currentPage + 1) / total) * 100}%`;
+  document.getElementById('prevBtn').disabled = currentPage === 0;
+  document.getElementById('nextBtn').textContent = currentPage === total - 1 ? 'В начало ↺' : 'Дальше →';
+
+  const catSizeClass = page.catSize === 'large' ? 'size-large' : 'size-small';
+  const noteText = page.badge.includes('100 слов')
+    ? `Отмечено сердечком: ${lovedReasons.size} / 100`
+    : page.catNote;
+
+  stage.innerHTML = `
+    <div class="page-card ${page.sensual ? 'sensual-card' : ''}">
+      <button class="help-btn" onclick="openHelp()" title="Подсказка">?</button>
+      <div class="badge ${page.sensual ? 'sensual-badge' : ''}">${page.badge}</div>
+      <div class="kitten-box ${catSizeClass}" onclick="petKitten()">
+        ${getKittenSVG(page.cat)}
+        <div class="kitten-caption" id="catNoteLabel">${noteText}</div>
+      </div>
+      ${page.render()}
+    </div>
+  `;
+}
+
+function changePage(delta) {
+  if (currentPage + delta >= PAGES.length) {
+    currentPage = 0;
+  } else {
+    currentPage = Math.max(0, Math.min(PAGES.length - 1, currentPage + delta));
+  }
+  renderPage();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openHelp() {
+  document.getElementById('helpText').textContent = PAGES[currentPage].help;
+  document.getElementById('helpModal').classList.add('open');
+}
+
+function closeHelp() {
+  document.getElementById('helpModal').classList.remove('open');
+}
+
+function petKitten() {
+  catTapCount++;
+  spawnHearts(4);
+  const phrases = [
+    "Мур-мяу! Руфина самая лучшая ❤️",
+    "Котёнок скучает по твоим ручкам 🐾",
+    "Ты погладила котика! +100 к нежности ✨",
+    "Муррр... Я тебя очень сильно люблю! 💖"
+  ];
+  if (catTapCount === 5) {
+    showToast("🎉 Пасхалка! Ты погладила котика 5 раз — он дарит тебе бесконечный запас объятий!");
+    spawnHearts(14);
+  } else {
+    showToast(phrases[catTapCount % phrases.length]);
+  }
+}
+
+function toggleReason(num, el) {
+  if (lovedReasons.has(num)) {
+    lovedReasons.delete(num);
+    el.classList.remove('loved');
+    el.lastElementChild.textContent = '🤍';
+  } else {
+    lovedReasons.add(num);
+    el.classList.add('loved');
+    el.lastElementChild.textContent = '❤️';
+    spawnHearts(2);
+  }
+  const lbl = document.getElementById('catNoteLabel');
+  if (lbl) lbl.textContent = `Отмечено сердечком: ${lovedReasons.size} / 100`;
+  if (lovedReasons.size === 100) {
+    showToast("👑 ВАУ! Ты открыла все 100 причин! Ты — моё всё!");
+    spawnHearts(25);
+  }
+}
+
+// Room & Timer Helpers
+function toggleRoomDay() {
+  roomDay = !roomDay;
+  document.getElementById('roomScene').classList.toggle('day-mode', roomDay);
+  showToast(roomDay ? "☀️ Включили рассвет в нашей комнате!" : "🌙 Вернули уютную ночь!");
+}
+
+function updateLoveTimer() {
+  const box = document.getElementById('loveTimerBox');
+  if (!box) return;
+  const start = new Date('2026-09-11T00:00:00');
+  const now = new Date();
+  const diff = Math.max(0, now - start);
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const mins = Math.floor((diff / (1000 * 60)) % 60);
+  const secs = Math.floor((diff / 1000) % 60);
+  box.innerHTML = `${days} дн. ${hours} ч. ${mins} мин. ${secs} сек. ❤️`;
+  const t = setTimeout(updateLoveTimer, 1000);
+  activeGameCleanup = () => clearTimeout(t);
+}
+
+const JAR_NOTES = [
+  "Ты — самая красивая девочка, которую я когда-либо встречал ❤️",
+  "Даже в самый загруженный день я думаю о тебе каждую минуту ✨",
+  "Обещаю, мы обязательно наверстаем все дни, что были на расстоянии 🤗",
+  "Твой голос успокаивает меня лучше любой музыки 🎧",
+  "Я горжусь тобой и безумно ценю всё, что ты делаешь 🌸",
+  "Ты моё главное счастье и моя самая любимая Руфочка 💖"
+];
+
+function pullJarNote() {
+  const box = document.getElementById('jarNoteBox');
+  const note = JAR_NOTES[Math.floor(Math.random() * JAR_NOTES.length)];
+  box.textContent = note;
+  spawnHearts(5);
+}
+
+function copyText(txt) {
+  const done = () => {
+    showToast("Скопировано! Теперь можешь отправить мне в Telegram 💌");
+    spawnHearts(6);
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
+  } else {
+    fallbackCopy(txt, done);
+  }
+}
+
+function fallbackCopy(txt, done) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    if (ok) {
+      done();
+    } else {
+      showToast("Не дало скопировать — выдели текст вручную");
+    }
+  } catch (e) {
+    showToast("Не дало скопировать — выдели текст вручную");
+  }
+}
+
+// ==========================================
+// 6. MINI-GAMES IMPLEMENTATION
+// ==========================================
+function initRunnerGame() {
+  const canvas = document.getElementById('runnerCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let catY = 130, velY = 0, gravity = 0.7;
+  let obstacles = [{ x: 360, type: 'block' }];
+  let hearts = [{ x: 240, y: 115, gold: false }];
+  let score = 0, running = true, frame = 0;
+
+  function jump() {
+    if (catY >= 128) velY = -12.5;
+  }
+
+  canvas.onclick = jump;
+  const jBtn = document.getElementById('jumpBtn');
+  if (jBtn) jBtn.onclick = jump;
+
+  function loop() {
+    if (!running || !document.getElementById('runnerCanvas')) return;
+    frame++;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Ground
+    ctx.fillStyle = '#3b2463';
+    ctx.fillRect(0, 162, canvas.width, 23);
+
+    // Cat physics
+    velY += gravity;
+    catY += velY;
+    if (catY > 130) { catY = 130; velY = 0; }
+
+    ctx.font = '28px serif';
+    ctx.fillText('🐱', 36, catY + 26);
+    ctx.fillText('🐈‍⬛', 330, 156);
+
+    // Obstacles
+    obstacles.forEach(o => {
+      o.x -= 3.6;
+      ctx.font = '22px serif';
+      ctx.fillText('🧱', o.x, 156);
+      if (o.x < 62 && o.x > 26 && catY > 112) {
+        o.x = 390 + Math.random() * 120;
+        showToast("Ой, споткнулся о километры! Прыгай выше 🐾");
+      }
+      if (o.x < -20) o.x = 390 + Math.random() * 140;
+    });
+
+    // Hearts & Golden Star Easter Egg
+    hearts.forEach(h => {
+      h.x -= 3.2;
+      ctx.font = '22px serif';
+      ctx.fillText(h.gold ? '⭐' : '💖', h.x, h.y);
+      if (Math.abs(h.x - 45) < 26 && Math.abs(h.y - (catY + 15)) < 28) {
+        if (h.gold) {
+          showToast("⭐ Пасхалка! Золотая звезда: «Я пройду ради тебя хоть тысячу километров!»");
+          spawnHearts(12);
+        } else {
+          score++;
+          const scEl = document.getElementById('runScore');
+          if (scEl) scEl.textContent = score;
+          if (score >= 5) {
+            const stEl = document.getElementById('runStatus');
+            if (stEl) stEl.textContent = "Добежал до Руфы! ❤️";
+            spawnHearts(15);
+          }
+        }
+        h.x = 390 + Math.random() * 120;
+        h.gold = (frame % 3 === 0);
+      }
+      if (h.x < -20) {
+        h.x = 390 + Math.random() * 120;
+        h.gold = (frame % 4 === 0);
+      }
+    });
+
+    requestAnimationFrame(loop);
+  }
+  loop();
+  activeGameCleanup = () => { running = false; };
+}
+
+function initScratchCards(texts) {
+  const grid = document.getElementById('scratchGrid');
+  if (!grid) return;
+  scratchedCount = 0;
+  goldenTicketShown = false;
+  grid.innerHTML = texts.map((t, i) => `
+    <div class="scratch-box">
+      <span>${t}</span>
+      <canvas id="sc_${i}" width="180" height="105"></canvas>
+    </div>
+  `).join('');
+
+  texts.forEach((_, i) => {
+    const c = document.getElementById(`sc_${i}`);
+    if (!c) return;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#4c3575';
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.fillStyle = '#e9d5ff';
+    ctx.font = 'bold 13px Montserrat';
+    ctx.textAlign = 'center';
+    ctx.fillText('Сотри меня ✨', c.width / 2, c.height / 2 + 4);
+
+    let cleared = false;
+    function scratch(e) {
+      const rect = c.getBoundingClientRect();
+      const touch = e.touches ? e.touches[0] : e;
+      const x = (touch.clientX - rect.left) * (c.width / rect.width);
+      const y = (touch.clientY - rect.top) * (c.height / rect.height);
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(x, y, 22, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (!cleared) {
+        cleared = true;
+        scratchedCount++;
+        if (scratchedCount >= 4 && !goldenTicketShown) {
+          goldenTicketShown = true;
+          setTimeout(() => {
+            showToast("🎫 Пасхалка! Ты стёрла все карточки и открыла Золотой билет на исполнение мечты!");
+            spawnHearts(14);
+          }, 500);
+        }
+      }
+    }
+    c.addEventListener('touchmove', scratch);
+    c.addEventListener('mousemove', (e) => { if (e.buttons === 1) scratch(e); });
+  });
+}
+
+function initHeartCatcher() {
+  const zone = document.getElementById('catchZone');
+  if (!zone) return;
+  heartsCaught = 0;
+  const spawner = setInterval(() => {
+    if (!document.getElementById('catchZone')) return;
+    const h = document.createElement('div');
+    h.textContent = Math.random() > 0.2 ? '💖' : '🌹';
+    h.style.position = 'absolute';
+    h.style.left = Math.random() * 82 + '%';
+    h.style.top = '-25px';
+    h.style.fontSize = '26px';
+    h.style.cursor = 'pointer';
+    h.style.transition = 'top 2.6s linear';
+    zone.appendChild(h);
+
+    requestAnimationFrame(() => { h.style.top = '220px'; });
+
+    h.onclick = () => {
+      heartsCaught++;
+      const el = document.getElementById('caughtCount');
+      if (el) el.textContent = heartsCaught;
+      h.remove();
+      if (heartsCaught === 15) {
+        showToast("🎉 Пасхалка за 15 сердечек! Ты поймала моё сердце с потрохами!");
+        spawnHearts(16);
+      }
+    };
+
+    setTimeout(() => h.remove(), 2650);
+  }, 650);
+
+  activeGameCleanup = () => clearInterval(spawner);
+}
+
+// ==========================================
+// 7. VISUAL EFFECTS (TOAST, HEARTS, SNOW)
+// ==========================================
+let toastTimeout;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => { t.style.display = 'none'; }, 3400);
+}
+
+function spawnHearts(count = 6) {
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('div');
+    el.className = 'floating-heart';
+    el.textContent = ['❤️', '💖', '💕', '✨'][Math.floor(Math.random() * 4)];
+    el.style.left = (15 + Math.random() * 70) + 'vw';
+    el.style.top = (45 + Math.random() * 35) + 'vh';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1800);
+  }
+}
+
+// Ambient Snow/Star Particles
+const pCanvas = document.getElementById('particles');
+const pCtx = pCanvas.getContext('2d');
+let flakes = [];
+function resizeParticles() {
+  pCanvas.width = window.innerWidth;
+  pCanvas.height = window.innerHeight;
+  flakes = Array.from({ length: 38 }, () => ({
+    x: Math.random() * pCanvas.width,
+    y: Math.random() * pCanvas.height,
+    r: 1 + Math.random() * 2.2,
+    s: 0.4 + Math.random() * 0.9
+  }));
+}
+window.addEventListener('resize', resizeParticles);
+resizeParticles();
+
+function animateParticles() {
+  pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+  pCtx.fillStyle = 'rgba(255, 220, 235, 0.45)';
+  flakes.forEach(f => {
+    f.y += f.s;
+    if (f.y > pCanvas.height) f.y = -5;
+    pCtx.beginPath();
+    pCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    pCtx.fill();
+  });
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// Initial render of Page 1 behind splash
+renderPage();
+</script>
+</body>
+</html>
